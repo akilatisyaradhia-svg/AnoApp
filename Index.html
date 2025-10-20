@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dukungan Anoreksia Nervosa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            opacity: 0.9;
+        }
+        nav .nav-link {
+            color: #667eea;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        nav .nav-link:hover, nav .nav-link.active {
+            background-color: #667eea;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .tab-content {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: clamp(1rem, 5vw, 2rem);
+            margin-top: 1rem;
+        }
+        .card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 1rem 1rem 0 0 !important;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .btn {
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        #bmi-result {
+            font-weight: 600;
+            color: #28a745;
+            animation: fadeIn 0.5s ease;
+            font-size: 0.9rem;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        footer p {
+            margin: 0;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+        .icon {
+            margin-right: 0.5rem;
+        }
+        .hero-image {
+            background-image: url('https://via.placeholder.com/1200x400/667eea/ffffff?text=Dukungan+untuk+Pemulihan');
+            background-size: cover;
+            background-position: center;
+            height: clamp(150px, 20vh, 200px);
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+        /* Responsivitas tambahan */
+        @media (max-width: 768px) {
+            nav .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav .nav-link {
+                width: 100%;
+                margin-bottom: 0.5rem;
+                text-align: center;
+            }
+            .tab-content {
+                padding: 1rem;
+            }
+            .card-body {
+                padding: 1rem;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+        @media (max-width: 576px) {
+            header {
+                padding: 2rem 1rem;
+            }
+            .hero-image {
+                height: 120px;
+            }
+            .card-header {
+                font-size: 1rem;
+            }
+            .list-group-item {
+                font-size: 0.9rem;
+            }
+        }
+        .accordion-button {
+            font-weight: 500;
+        }
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .alert-warning {
+            background-color: #fff3cd;
+            border-color: #ffeaa7;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-heart icon"></i>Dukungan Anoreksia Nervosa</h1>
+            <p>Kamu tidak sendirian. Mari belajar bersama untuk pemulihan yang penuh harapan.</p>
+            <button id="lang-toggle" class="btn btn-light mt-3"><i class="fas fa-language"></i> Bahasa Inggris</button>
+        </div>
+    </header>
+    
+    <!-- Navigasi sebagai Tabs -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <ul class="nav nav-tabs mx-auto" id="mainTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true"><i class="fas fa-home icon"></i>Halaman Utama</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="symptoms-tab" data-bs-toggle="tab" data-bs-target="#symptoms" type="button" role="tab" aria-controls="symptoms" aria-selected="false"><i class="fas fa-exclamation-triangle icon"></i>Gejala & Tanda</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="causes-tab" data-bs-toggle="tab" data-bs-target="#causes" type="button" role="tab" aria-controls="causes" aria-selected="false"><i class="fas fa-search icon"></i>Penyebab & Risiko</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="treatment-tab" data-bs-toggle="tab" data-bs-target="#treatment" type="button" role="tab" aria-controls="treatment" aria-selected="false"><i class="fas fa-medkit icon"></i>Pengobatan & Pemulihan</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="interactive-tab" data-bs-toggle="tab" data-bs-target="#interactive" type="button" role="tab" aria-controls="interactive" aria-selected="false"><i class="fas fa-calculator icon"></i>Fitur Interaktif</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="resources-tab" data-bs-toggle="tab" data-bs-target="#resources" type="button" role="tab" aria-controls="resources" aria-selected="false"><i class="fas fa-book icon"></i>Sumber Daya</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="forum-tab" data-bs-toggle="tab" data-bs-target="#forum" type="button" role="tab" aria-controls="forum" aria-selected="false"><i class="fas fa-comments icon"></i>Forum</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Konten Tabs -->
+    <main class="container my-4">
+        <div class="tab-content" id="mainTabContent">
+            <!-- Halaman Utama -->
+            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                <div class="hero-image"></div>
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="card-title"><i class="fas fa-star icon"></i>Selamat Datang</h2>
+                        <p class="card-text">Web app ini dirancang untuk memberikan informasi edukasi tentang anoreksia nervosa dengan empati dan dukungan. Jelajahi bagian lain untuk belajar lebih lanjut dan temukan harapan dalam perjalanan pemulihan Anda.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gejala dan Tanda -->
+            <div class="tab-pane fade" id="symptoms" role="tabpanel" aria-labelledby="symptoms-tab">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-exclamation-triangle icon"></i>Gejala dan Tanda Anoreksia Nervosa</div>
+                    <div class="card-body">
+                        <p>Anoreksia nervosa adalah gangguan makan yang ditandai oleh pembatasan asupan kalori ekstrem, ketakutan berlebihan terhadap kenaikan berat badan, dan distorsi citra tubuh. Gejala dapat bervariasi, dan diagnosis memerlukan evaluasi profesional (sumber: DSM-5, American Psychiatric Association). Gunakan checklist di bawah ini untuk kesadaran pribadi, bukan diagnosis.</p>
+                        <h5>Checklist Gejala (Centang yang Anda alami):</h5>
+                        <form id="symptoms-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Fisik:</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="symptom1">
+                                        <label class="form-check-label" for="symptom1">Penurunan berat badan drastis (lebih dari 15% dari berat ideal).</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="symptom2">
+                                        <label class="form-check-label" for="symptom2">Kelelahan kronis atau kelemahan otot.</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="symptom3">
+                                        <label class="form-check-label" for="symptom3">Masalah kulit, rambut, atau kuku (misalnya, kulit kering, rambut rontok).</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="symptom4">
+                                        <label class="form-check-label" for="symptom4">Gangguan menstruasi atau infertilitas.</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Psikologis dan Perilaku:</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="symptom5">
+                                        <label class="form-check-label" for="symptom5">Ketakutan intens terhadap kenaikan berat badan atau menjadi gemuk.</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="symptom6">
+                                        <label class="form-check-label" for="symptom6">Distorsi citra tubuh (merasakan diri lebih besar dari kenyataan).</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="symptom7">
+                                        <label class="form-check-label" for="symptom7">Pembatasan makan ekstrem atau ritual makan.</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="symptom8">
+                                        <label class="form-check-label" for="symptom8">Olahraga berlebihan atau isolasi sosial terkait makan.</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="checkSymptoms()" class="btn btn-primary mt-3">Periksa Gejala</button>
+                        </form>
+                        <div id="symptoms-result" class="mt-3" style="display: none;">
+                            <div class="alert alert-warning">
+                                <strong>Peringatan:</strong> Jika Anda mencentang beberapa gejala, ini mungkin menunjukkan risiko anoreksia. Konsultasikan dengan ahli kesehatan mental atau dokter untuk diagnosis dan dukungan. Ini bukan pengganti evaluasi profesional.
+                            </div>
+                        </div>
+                        <p class="mt-3"><small>Sumber: National Eating Disorders Association (NEDA), WHO. Gejala ini didasarkan pada kriteria klinis dan dapat bervariasi.</small></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Penyebab dan Faktor Risiko -->
+            <div class="tab-pane fade" id="causes" role="tabpanel" aria-labelledby="causes-tab">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-search icon"></i>Penyebab dan Faktor Risiko Anoreksia Nervosa</div>
+                    <div class="card-body">
+                        <p>Anoreksia nervosa disebabkan oleh interaksi kompleks antara faktor biologis, psikologis, dan sosial. Tidak ada penyebab tunggal, dan risiko meningkat dengan kombinasi faktor (sumber: penelitian dari Journal of Eating Disorders). Klik pada kategori di bawah untuk detail lebih lanjut.</p>
+                        <div class="accordion" id="causesAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        <strong>Biologis:</strong> Genetika dan Fisiologi Otak
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#causesAccordion">
+                                    <div class="accordion-body">
+                                        Faktor genetik memainkan peran penting; individu dengan keluarga yang memiliki riwayat gangguan makan memiliki risiko lebih tinggi (risiko relatif 7-12 kali lipat, berdasarkan studi kembar). Ketidakseimbangan neurotransmitter seperti serotonin dan dopamin juga terlibat, mempengaruhi regulasi nafsu makan dan suasana hati. Penelitian neuroimaging menunjukkan perubahan di area otak terkait kontrol impuls dan citra tubuh.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        <strong>Psikologis:</strong> Tekanan Emosional dan Trauma
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#causesAccordion">
+                                    <div class="accordion-body">
+                                        Tekanan untuk mencapai standar kecantikan yang tidak realistis, perfeksionisme, atau trauma masa lalu (seperti pelecehan) dapat memicu anoreksia. Gangguan ini sering terkait dengan kecemasan, depresi, atau gangguan kontrol impuls. Terapi kognitif-behavioral (CBT) menunjukkan bahwa pola pikir distorsi tentang tubuh berkontribusi pada pemeliharaan gangguan.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <strong>Sosial dan Lingkungan:</strong> Budaya dan Media
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#causesAccordion">
+                                    <div class="accordion-body">
+                                        Paparan media sosial yang mempromosikan tubuh ideal dapat meningkatkan risiko, terutama pada remaja perempuan (risiko 2-3 kali lipat, menurut meta-analisis). Tekanan teman sebaya, budaya yang menghargai penampilan, atau olahraga kompetitif juga berperan. Faktor risiko termasuk usia muda, jenis kelamin perempuan, dan latar belakang etnis tertentu.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-3"><small>Sumber: American Journal of Psychiatry, International Journal of Eating Disorders. Pemulihan mungkin dengan intervensi dini.</small></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pengob
